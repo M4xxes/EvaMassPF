@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Picture from '../media/Picture.jsx'
 import { getFileUrl } from '../../lib/images.js'
-import { getCategorie, projetUrl, clean } from '../../lib/content.js'
+import { getCategorie, projetUrl, clean, cadrage, altCouverture } from '../../lib/content.js'
 
 const ratios = { portrait: 'aspect-[4/5]', landscape: 'aspect-[16/10]', wide: 'aspect-[21/10]' }
 
@@ -42,7 +42,8 @@ export default function ProjectCard({ projet, ratio = 'portrait', sizes, showCat
         )}
         <Picture
           src={projet.couverture}
-          alt={`${projet.titre} — ${cat?.nom ?? ''}`}
+          alt={altCouverture(projet, cat)}
+          imgStyle={cadrage(projet)}
           sizes={sizes || '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'}
           priority={priority}
           className="absolute inset-0"

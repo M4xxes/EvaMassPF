@@ -3,10 +3,23 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------
-   Palette « salle de projection » — valeurs RGB pour Tailwind.
-   Contrastes vérifiés AA (texte secondaire inclus) dans les deux modes.
+   Palette — valeurs RGB pour Tailwind (bg-bg, text-fg, bg-surface…).
+   Thème CLAIR par défaut (fond blanc) ; thème sombre « salle de projection »
+   en option (bouton soleil/lune, choix mémorisé). Contrastes vérifiés AA.
+     --bg      fond de page        --fg      texte
+     --surface fond des cartes     --muted   texte secondaire
+     --line    bordures, filets    --accent  couleur d'accent (liens, survols)
 ------------------------------------------------------------------- */
 :root,
+[data-theme='light'] {
+  --bg: 255 255 255;     /* #FFFFFF blanc */
+  --surface: 244 242 238; /* #F4F2EE */
+  --line: 228 224 216;   /* #E4E0D8 */
+  --fg: 21 21 21;        /* #151515 — 18,1:1 sur blanc */
+  --muted: 102 97 89;    /* #666159 — 5,9:1 sur blanc */
+  --accent: 154 90 28;   /* #9A5A1C — 5,6:1 sur blanc */
+  color-scheme: light;
+}
 [data-theme='dark'] {
   --bg: 11 11 12;        /* #0B0B0C noir projection */
   --surface: 21 21 23;   /* #151517 */
@@ -15,15 +28,6 @@
   --muted: 156 151 143;  /* #9C978F */
   --accent: 226 164 90;  /* #E2A45A tungstène */
   color-scheme: dark;
-}
-[data-theme='light'] {
-  --bg: 243 240 234;     /* #F3F0EA papier */
-  --surface: 233 229 221;
-  --line: 214 208 198;
-  --fg: 21 21 21;
-  --muted: 102 97 89;    /* #666159 */
-  --accent: 154 90 28;   /* #9A5A1C */
-  color-scheme: light;
 }
 
 @layer base {

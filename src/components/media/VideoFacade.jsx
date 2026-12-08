@@ -32,6 +32,7 @@ export default function VideoFacade({ video, fallbackImage, title, priority = fa
         <iframe
           src={info.embed}
           title={label}
+          loading="lazy"
           className="absolute inset-0 h-full w-full"
           allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
           allowFullScreen

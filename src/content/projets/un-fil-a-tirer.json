@@ -1,0 +1,34 @@
+{
+  "titre": "Un fil à tirer",
+  "credit": "",
+  "categorie": "courts-metrages",
+  "type": "scolaire",
+  "date": "",
+  "roles": [
+    "Directrice de production",
+    "Assistante réalisatrice"
+  ],
+  "tags": [
+    "Rushes Hour",
+    "Production",
+    "Assistanat réalisation",
+    "YNOV Lyon"
+  ],
+  "resume": "Alors que l’inspecteur déroule les preuves d’une enquête troublante, les deux hommes s’enfoncent dans leurs explications. Mais parfois, le plus suspect de tous est celui qui pose les questions.",
+  "description": "> Alors que l’inspecteur déroule les preuves d’une enquête troublante, les deux hommes s’enfoncent dans leurs explications. Mais parfois, le plus suspect de tous est celui qui pose les questions.\n\nUn fil à tirer est un court-métrage réalisé dans le cadre du Rushes Hour, un défi de création audiovisuelle consistant à concevoir et réaliser un film en une semaine, autour d’un thème imposé : « Imposteur ».\n\nSur ce projet, j’ai participé à la direction de production et à l’assistanat réalisation, en contribuant à la mise en place et à la coordination de l’ensemble du tournage.\n\nJ’ai notamment pris en charge la préparation de la production : dépouillement du scénario, élaboration des plans de travail, création du board d’assistanat, gestion des autorisations et des droits à l’image, préparation des feuilles de service ainsi que la coordination des équipes technique et artistique.\n\nCette expérience m’a permis de travailler dans un contexte de production particulièrement court, nécessitant organisation, réactivité et adaptation afin de mener le projet à bien dans les délais impartis.",
+  "couverture": "/src/content/uploads/courts-metrages/un-fil-a-tirer.jpg",
+  "galerie": [],
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=rWF4K5wUjBY",
+      "titre": "",
+      "miniature": "/src/content/uploads/courts-metrages/un-fil-a-tirer.jpg",
+      "format": "16:9",
+      "duree": "02:00"
+    }
+  ],
+  "liens": [],
+  "extrait": "",
+  "mis_en_avant": false,
+  "ordre": 5
+}

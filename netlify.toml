@@ -47,7 +47,13 @@
   status = 301
 [[redirects]]
   from = "/reportage"
-  to = "/projets/stages"
+  to = "/projets-professionnels#experiences"
+  status = 301
+
+# Les stages n'ont plus de page à part : ils sont dans la page Pro / Perso
+[[redirects]]
+  from = "/projets/stages"
+  to = "/projets-professionnels#experiences"
   status = 301
 [[redirects]]
   from = "/mon-experience-professionnelle"

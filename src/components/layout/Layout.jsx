@@ -6,13 +6,15 @@ import { useSeo } from '../../lib/useSeo.js'
 import { t } from '../../lib/content.js'
 
 export default function Layout() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useSeo(pathname)
 
-  // Retour en haut de page à chaque navigation
+  // À chaque navigation : défile jusqu'à l'ancre demandée (#experiences…) ou revient en haut de page
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    const cible = hash && document.getElementById(decodeURIComponent(hash.slice(1)))
+    if (cible) cible.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
 
   return (
     <div className="grain flex min-h-screen flex-col">

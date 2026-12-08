@@ -4,8 +4,10 @@
   "liens": [
     {
       "titre": "Evastre Photographie",
-      "description": "Site photo",
-      "url": "https://evastre.netlify.app"
+      "description": "Mon site de photographie — mouvement, corps, lumière, mécanique, regards.",
+      "url": "https://evastre.netlify.app",
+      "image": "/src/content/uploads/pro/evastre-cover.jpg",
+      "image_alt": "Page d’accueil du site Evastre Photographie : une motarde allongée sur une moto rouge, vue du dessus"
     }
   ]
 }

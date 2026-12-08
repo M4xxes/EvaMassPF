@@ -107,10 +107,11 @@ cache `node_modules/.cache/imagetools`.
 | `/projets` | Projets scolaires (catégories de la rubrique « scolaire ») |
 | `/projets/:categorie` | Liste des projets d'une catégorie |
 | `/projets/:categorie/:slug` | Détail d'un projet |
-| `/projets-professionnels` | Projets pro / perso, catégories pro non vides (Stages, Audacieux…), lien Evastre Photographie |
+| `/projets-professionnels` | Une seule page : `#experiences` (stages, CDI, CDD…) et `#personnels` (projets perso + carte Evastre Photographie) |
 | `/experience` | Frise d'expériences (lien de menu masqué tant qu'il n'y en a aucune) |
 | `/a-propos`, `/contact` | À propos, contact |
 | `/photographie` | Redirection (Netlify) vers evastre.netlify.app (site photo d'Eva) |
+| `/projets/stages` | Redirection (Netlify + routeur) vers `/projets-professionnels#experiences` : les catégories professionnelles n'ont plus de page |
 
 Les anciennes URL Adobe Portfolio (`/work`, `/clip`, `/interview`…) sont redirigées en 301 vers
 les nouvelles pages (`netlify.toml`).
@@ -124,8 +125,20 @@ les nouvelles pages (`netlify.toml`).
   dans `lib/content.js`).
 - **Vidéos** : façade (miniature + bouton) ; l'iframe YouTube (`youtube-nocookie`), Vimeo ou Adobe
   n'est chargée qu'au clic (`components/media/video.js` reconnaît les liens).
-- **Thème** : sombre par défaut, clair en option ; appliqué avant le rendu par un script inline
-  dans `index.html` (pas de flash). Couleurs = variables CSS (`src/styles/index.css`).
+- **Thème** : **clair (fond blanc) par défaut**, sombre en option via le bouton soleil/lune du header ;
+  le choix est mémorisé dans `localStorage` (`theme = dark`). Le réglage système est volontairement
+  ignoré. Un script inline dans `index.html` applique le thème avant le rendu (pas de flash).
+  Couleurs = variables CSS dans `src/styles/index.css` : `--bg` (fond), `--surface` (cartes),
+  `--line` (bordures), `--fg` (texte), `--muted` (texte secondaire), `--accent`.
+- **Pro / Perso** (`pages/Pro.jsx`) : « Expériences professionnelles » = projets de type
+  *Professionnel* ou rangés dans une catégorie de rubrique *professionnel* (les plus récents d'abord) ;
+  « Projets personnels » = projets de type *Personnel* + `reglages/pro.json → liens` (cartes
+  `SiteCard` avec capture du site). **Ajouter un CDI / CDD** : créer une catégorie « CDI » (rubrique
+  professionnel) puis un projet de type Professionnel dans cette catégorie — aucun code à modifier.
+- **Posts LinkedIn** (`components/media/LinkedInEmbed.jsx`) : champ `linkedin` d'un projet.
+  L'URN est déduit de l'URL quand elle contient `activity-…` (embed officiel
+  `linkedin.com/embed/feed/update/urn:li:activity:…`), sinon champ `urn` à remplir ; sans URN,
+  carte de repli (logo, image, extrait, date) remplie depuis le CMS.
 - **Animations** : apparition au scroll, ouverture letterbox du hero, zoom au survol, transitions
   de page — toutes coupées si `prefers-reduced-motion: reduce`.
 
@@ -133,7 +146,7 @@ les nouvelles pages (`netlify.toml`).
 
 | Rôle | Sombre | Clair |
 |---|---|---|
-| Fond | `#0B0B0C` | `#F3F0EA` |
+| Fond | `#0B0B0C` | `#FFFFFF` |
 | Texte | `#EDE9E3` | `#151515` |
 | Texte secondaire | `#9C978F` | `#666159` |
 | Accent « tungstène » | `#E2A45A` | `#9A5A1C` |
@@ -271,9 +284,8 @@ Suivi du cahier des charges d'octobre 2026, à compléter depuis le CMS :
   - Konbibli, Konbiglisse : vidéos encore sur le lecteur Adobe, texte de Konbiglisse à mettre à jour.
 - **Motion design / Graphisme** : nouveaux textes des 4 projets ; lien YouTube de l'animation
   After Effects (le lien `MzucElHrcz8` fourni est celui des Voix de Lyon).
-- **Stages** : projets SIDO et SKINTIPS (couverture SIDO, 6 photos HD SKINTIPS avec accord des
-  personnes photographiées), description et couverture de la catégorie. Dates connues par le CV :
-  SIDO septembre 2026, SKINTIPS depuis septembre 2026.
+- **Stages** : SIDO a sa couverture (photo du salon, cadrée vers le haut) et ses 2 posts LinkedIn
+  intégrés ; reste l'accord des personnes visibles sur les photos SKINTIPS.
 - **Audacieux** : catégorie créée (masquée tant qu'elle est vide) ; réalisations à mettre en ligne,
   couverture, lien Instagram du festival (champ « Liens externes » d'un projet : les catégories
   n'ont pas de champ lien).

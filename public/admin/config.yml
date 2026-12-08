@@ -109,6 +109,26 @@ collections:
         widget: image
         choose_url: false
         hint: Obligatoire. Affiche, photogramme… (JPG ou PNG ; elle sera compressée automatiquement).
+      - label: Description de la couverture (accessibilité)
+        name: couverture_alt
+        widget: string
+        required: false
+        hint: "Facultatif — ce que montre l'image, lu par les personnes malvoyantes. Sinon : « titre — catégorie »."
+      - label: Cadrage de la couverture
+        name: cadrage
+        widget: select
+        required: false
+        default: ""
+        options:
+          - { label: "Centré", value: "" }
+          - { label: "Vers le haut", value: "center 20%" }
+          - { label: "Vers le bas", value: "center 80%" }
+        hint: Quelle partie de l'image garder visible quand elle est recadrée (cartes, bannière).
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        hint: "Mots-clés affichés sur la fiche, séparés par des virgules (ex. Rushes Hour, Production)."
       - label: Galerie d'images
         name: galerie
         label_singular: image
@@ -158,6 +178,27 @@ collections:
             name: url
             widget: string
             pattern: ['^(https?://|mailto:)', "L'adresse doit commencer par https://"]
+      - label: Posts LinkedIn
+        name: linkedin
+        label_singular: post
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.url}}"
+        hint: >
+          Les posts s'affichent en aperçu sur la fiche (embed officiel LinkedIn).
+          Collez l'adresse du post ; si elle ne contient pas « activity-… », ajoutez aussi son URN
+          (sur LinkedIn : « … » → « Intégrer ce post », copier la partie urn:li:…).
+        fields:
+          - label: Adresse du post
+            name: url
+            widget: string
+            pattern: ['^https://(www\.)?linkedin\.com/', "L'adresse doit être un lien LinkedIn"]
+          - { label: "URN (facultatif)", name: urn, widget: string, required: false, hint: "ex. urn:li:share:7123456789012345678" }
+          - { label: "Titre (carte de repli)", name: titre, widget: string, required: false }
+          - { label: "Extrait (carte de repli)", name: extrait, widget: text, required: false }
+          - { label: "Image (carte de repli)", name: image, widget: image, required: false, choose_url: false }
+          - { label: "Date (carte de repli)", name: date, widget: string, required: false, hint: "ex. Septembre 2026" }
       - label: Extrait vidéo au survol (MP4)
         name: extrait
         widget: file
@@ -191,6 +232,7 @@ collections:
         name: rubrique
         widget: select
         default: scolaire
+        hint: "« Professionnel » : ses projets s'affichent dans « Expériences professionnelles » de la page Pro / Perso (ex. Stages, CDI, CDD)."
         options:
           - { label: Projets scolaires, value: scolaire }
           - { label: Projets professionnels / personnels, value: professionnel }
@@ -298,6 +340,8 @@ collections:
               - { label: Nom, name: titre, widget: string }
               - { label: Description, name: description, widget: string, required: false }
               - { label: Adresse, name: url, widget: string, pattern: ['^https?://', "L'adresse doit commencer par https://"] }
+              - { label: "Image (capture du site)", name: image, widget: image, required: false, choose_url: false }
+              - { label: "Description de l'image (accessibilité)", name: image_alt, widget: string, required: false }
 
       - name: site
         label: Accueil et informations générales
@@ -386,6 +430,13 @@ collections:
               - { label: "Aucune expérience", name: aucune_experience, widget: string }
               - { label: "Expérience en cours", name: en_cours, widget: string }
               - { label: "Titre — Autres sites", name: sites, widget: string }
+              - { label: "Pro / Perso — Expériences professionnelles", name: titre_experiences_pro, widget: string }
+              - { label: "Pro / Perso — Projets personnels", name: titre_projets_perso, widget: string }
+              - { label: "Bouton — Voir le site", name: voir_site, widget: string }
+              - { label: "Étiquette — Site web", name: site_web, widget: string }
+              - { label: "Titre — Publications LinkedIn", name: publications_linkedin, widget: string }
+              - { label: "Bouton — Voir le post sur LinkedIn", name: voir_post_linkedin, widget: string }
+              - { label: "Accessibilité — Mots-clés", name: tags, widget: string }
               - { label: "Défiler (accueil)", name: faire_defiler, widget: string }
               - { label: "Page introuvable — titre", name: introuvable_titre, widget: string }
               - { label: "Page introuvable — texte", name: introuvable_texte, widget: string }

@@ -66,6 +66,13 @@
     "type_personnel": "Personnel",
     "nav_cv": "CV",
     "voir_cv": "Voir mon CV",
-    "telecharger_cv": "Télécharger mon CV"
+    "telecharger_cv": "Télécharger mon CV",
+    "tags": "Mots-clés",
+    "titre_experiences_pro": "Expériences professionnelles",
+    "titre_projets_perso": "Projets personnels",
+    "voir_site": "Voir le site",
+    "site_web": "Site web",
+    "publications_linkedin": "Publications LinkedIn",
+    "voir_post_linkedin": "Voir le post sur LinkedIn"
   }
 }

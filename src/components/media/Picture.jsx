@@ -8,8 +8,9 @@ import { getPicture } from '../../lib/images.js'
  * @param {string} alt      texte alternatif descriptif (obligatoire, "" si décoratif)
  * @param {string} sizes    attribut sizes (largeur affichée selon l'écran)
  * @param {boolean} priority image au-dessus de la ligne de flottaison (hero) → chargement immédiat
+ * @param {object}  imgStyle styles de l'image (ex. { objectPosition: 'center 20%' } pour le cadrage)
  */
-export default function Picture({ src, alt, sizes = '100vw', className = '', imgClassName = '', priority = false }) {
+export default function Picture({ src, alt, sizes = '100vw', className = '', imgClassName = '', imgStyle, priority = false }) {
   const pic = getPicture(src)
   const common = {
     alt,
@@ -17,6 +18,7 @@ export default function Picture({ src, alt, sizes = '100vw', className = '', img
     decoding: priority ? 'sync' : 'async',
     fetchpriority: priority ? 'high' : undefined,
     className: imgClassName,
+    style: imgStyle,
   }
 
   // Image externe ou introuvable : on affiche l'URL telle quelle.

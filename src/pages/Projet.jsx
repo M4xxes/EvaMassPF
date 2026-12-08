@@ -3,10 +3,12 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import Picture from '../components/media/Picture.jsx'
 import VideoFacade from '../components/media/VideoFacade.jsx'
 import MasonryGrid from '../components/media/MasonryGrid.jsx'
+import LinkedInEmbed from '../components/media/LinkedInEmbed.jsx'
+import { getPicture } from '../lib/images.js'
 import TechSheet from '../components/project/TechSheet.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
 import NotFound from './NotFound.jsx'
-import { t, clean, toHtml, getProjet, getCategorie, categorieUrl, projetUrl, voisins } from '../lib/content.js'
+import { t, clean, toHtml, getProjet, getCategorie, categorieUrl, projetUrl, voisins, cadrage, altCouverture } from '../lib/content.js'
 
 /** Page détail d'un projet : vidéo(s), fiche technique, description, galerie, liens. */
 export default function Projet() {
@@ -19,6 +21,10 @@ export default function Projet() {
   const [main, ...autres] = p.videos
   // Vidéos verticales (format 9:16) : mise en page côte à côte avec le texte
   const vertical = main?.format === '9:16'
+  // Sans vidéo : une couverture horizontale (ou un projet avec galerie) s'affiche en bannière recadrée ;
+  // une affiche verticale est montrée entière.
+  const cover = getPicture(p.couverture)
+  const banniere = p.galerie.length > 0 || (cover && cover.img.w > cover.img.h)
 
   return (
     <article>
@@ -35,14 +41,15 @@ export default function Projet() {
           {main ? (
             <VideoFacade video={main} fallbackImage={p.couverture} title={p.titre} priority />
           ) : (
-            <div className={`relative overflow-hidden bg-surface ${p.galerie.length ? 'aspect-[16/9]' : ''}`}>
+            <div className={`relative overflow-hidden bg-surface ${banniere ? 'aspect-[16/10] md:aspect-[21/9]' : ''}`}>
               <Picture
                 src={p.couverture}
-                alt={`${p.titre} — ${cat?.nom}`}
+                alt={altCouverture(p, cat)}
                 priority
                 sizes="(min-width: 1440px) 1300px, 100vw"
-                className={p.galerie.length ? 'absolute inset-0' : ''}
-                imgClassName={p.galerie.length ? 'h-full w-full object-cover' : 'mx-auto max-h-[85svh] w-auto'}
+                className={banniere ? 'absolute inset-0' : ''}
+                imgClassName={banniere ? 'h-full w-full object-cover' : 'mx-auto max-h-[85svh] w-auto'}
+                imgStyle={banniere ? cadrage(p) : undefined}
               />
             </div>
           )}
@@ -50,6 +57,15 @@ export default function Projet() {
 
         <div className={vertical ? '' : 'mt-12 md:mt-16'}>
           <Reveal><TechSheet projet={p} /></Reveal>
+          {p.tags.length > 0 && (
+            <Reveal as="ul" aria-label={t.tags} className="mt-6 flex flex-wrap gap-2">
+              {p.tags.map((tag) => (
+                <li key={tag} className="rounded-full border border-line px-3 py-1 font-mono text-[12px] uppercase tracking-label text-muted">
+                  {tag}
+                </li>
+              ))}
+            </Reveal>
+          )}
           {html && <Reveal className="prose-cine mt-10 md:mt-14" dangerouslySetInnerHTML={{ __html: html }} />}
           {!html && clean(p.resume) && <Reveal as="p" className="prose-cine mt-10">{p.resume}</Reveal>}
 
@@ -78,6 +94,17 @@ export default function Projet() {
             <Reveal key={v.url} delay={i * 100}><VideoFacade video={v} fallbackImage={p.couverture} title={p.titre} /></Reveal>
           ))}
         </div>
+      )}
+
+      {p.linkedin.length > 0 && (
+        <section className="container-site mt-20 md:mt-28" aria-labelledby="titre-linkedin">
+          <h2 id="titre-linkedin" className="label mb-6">{t.publications_linkedin}</h2>
+          <ul className="grid items-start gap-8 md:grid-cols-2">
+            {p.linkedin.map((post, i) => (
+              <Reveal as="li" key={post.url || post.urn} delay={i * 100}><LinkedInEmbed post={post} /></Reveal>
+            ))}
+          </ul>
+        </section>
       )}
 
       {p.galerie.length > 0 && (

@@ -1,17 +1,19 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import PageHeader from '../components/ui/PageHeader.jsx'
 import ProjectCard from '../components/project/ProjectCard.jsx'
 import Reveal from '../components/ui/Reveal.jsx'
 import NotFound from './NotFound.jsx'
-import { t, clean, getCategorie, projetsDe } from '../lib/content.js'
+import { t, clean, getCategorie, projetsDe, ANCRE_EXPERIENCES } from '../lib/content.js'
 
 /** Page d'une catégorie : liste automatiquement tous les projets rattachés à cette catégorie. */
 export default function Categorie() {
   const { categorie } = useParams()
   const cat = getCategorie(categorie)
   if (!cat) return <NotFound />
+  // Les catégories professionnelles (Stages…) s'affichent directement dans la page Pro / Perso
+  if (cat.rubrique === 'professionnel') return <Navigate to={ANCRE_EXPERIENCES} replace />
   const list = projetsDe(cat.slug)
-  const back = cat.rubrique === 'professionnel' ? { to: '/projets-professionnels', label: t.nav_pro } : { to: '/projets', label: t.nav_scolaires }
+  const back = { to: '/projets', label: t.nav_scolaires }
 
   return (
     <>

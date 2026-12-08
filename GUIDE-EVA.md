@@ -108,6 +108,25 @@ Dans **Réglages du site**, tu peux aussi modifier :
 
 ---
 
+## 3 bis. Posts LinkedIn, tags et cadrage d'une couverture
+
+Dans un projet (par exemple un stage) :
+
+- **Posts LinkedIn** → **« Ajouter post »** → colle l'adresse du post (bouton « … » du post →
+  « Copier le lien »). Le post s'affiche en aperçu sur la fiche. Si l'aperçu ne s'affiche pas,
+  sur LinkedIn : « … » → **« Intégrer ce post »**, copie la partie qui commence par `urn:li:` et
+  colle-la dans le champ **URN**. Les champs Titre / Extrait / Image / Date servent de carte de
+  secours si LinkedIn ne permet pas l'aperçu.
+- **Tags** : quelques mots-clés séparés par des virgules (ex. *Rushes Hour, Production*).
+- **Cadrage de la couverture** : *Vers le haut* garde le haut de l'image visible quand elle est
+  recadrée (utile si un logo ou un visage est en haut).
+- **Description de la couverture** : une phrase qui décrit l'image, lue par les personnes malvoyantes.
+
+Pour la carte de ton site photo (page Pro / Perso) : **Réglages du site** → **Page « Pro / Perso »**
+→ **Autres sites** → change l'**Image (capture du site)** ou la description.
+
+---
+
 ## 4 bis. Choisir la Sélection de l'accueil et ajouter ton CV
 
 1. À gauche : **Réglages du site** → **Accueil et informations générales**.
@@ -129,10 +148,13 @@ Dans **Réglages du site**, tu peux aussi modifier :
   (*Projets scolaires* ou *Projets professionnels / personnels*), les rôles affichés sur la carte
   et une image de couverture. Elle apparaît automatiquement sur le site.
   ⚠️ Ne supprime pas une catégorie qui contient encore des projets.
-  Une catégorie sans projet reste cachée sur le site : c'est le cas d'**Audacieux** (ta mission
-  pour l'Audacieux Festival) et de **Stages**, qui apparaîtront dans « Pro / Perso » dès que tu
-  y ajouteras un projet. Pour ces projets, choisis le type **Professionnel** et, pour des formats
-  réseaux sociaux, des vidéos au format **Vertical (9:16)**.
+  Une catégorie de la rubrique *Projets professionnels / personnels* n'a pas de page à elle :
+  ses projets s'affichent directement dans la page **Pro / Perso**, section « Expériences
+  professionnelles ». C'est le cas de **Stages** et d'**Audacieux** (cachée tant qu'elle est vide).
+- **Ajouter un CDI ou un CDD** : crée une catégorie « CDI » (rubrique *Projets professionnels /
+  personnels*), puis un projet de type **Professionnel** dans cette catégorie, comme un stage.
+  Il apparaît tout seul dans « Expériences professionnelles », les plus récents en premier
+  (remplis la **Date**). Pour des formats réseaux sociaux, choisis des vidéos **Vertical (9:16)**.
 - **Rôles** : pour ajouter un rôle qui n'existe pas encore (ex. *Cheffe opératrice*).
   *Cadreuse*, *Régisseuse générale* et *Cheffe de projet* sont déjà disponibles.
   Il sera ensuite proposé dans tous les projets.

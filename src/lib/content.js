@@ -42,6 +42,12 @@ export const toHtml = (md) => (clean(md) ? marked.parse(clean(md), { breaks: tru
 
 const byOrder = (a, b) => (a.ordre ?? 999) - (b.ordre ?? 999) || a.titre?.localeCompare?.(b.titre)
 
+/** Cadrage de la couverture (champ « Cadrage » du CMS) → style object-position. */
+export const cadrage = (p) => (clean(p.cadrage) ? { objectPosition: p.cadrage } : undefined)
+
+/** Texte alternatif de la couverture : champ dédié, sinon « titre — catégorie ». */
+export const altCouverture = (p, cat) => clean(p.couverture_alt) || [p.titre, cat?.nom].filter(Boolean).join(' — ')
+
 export const year = (date) => (clean(String(date || '')) ? String(date).slice(0, 4) : '')
 
 // ---------------------------------------------------------------------------
@@ -72,6 +78,8 @@ export const projets = projetsRaw
   .map((p) => ({
     ...p,
     roles: p.roles || [],
+    tags: (p.tags || []).filter((x) => clean(x)),
+    linkedin: (p.linkedin || []).filter((x) => clean(x.url) || clean(x.urn)),
     videos: (p.videos || []).filter((v) => clean(v.url)),
     galerie: (p.galerie || []).filter((g) => g.image),
     liens: (p.liens || []).filter((l) => clean(l.url)),
@@ -116,8 +124,32 @@ export const projetsMisEnAvant = () => {
 /** Projets pro / perso (quelle que soit leur catégorie). */
 export const projetsProPerso = () => projets.filter((p) => p.type && p.type !== 'scolaire')
 
+const estCategoriePro = (slug) => getCategorie(slug)?.rubrique === 'professionnel'
+
+/**
+ * Page « Pro / Perso » (une seule page, deux sections) :
+ * - expériences professionnelles : projets de type « professionnel » ou rangés dans une
+ *   catégorie de la rubrique professionnelle (Stages, et demain CDI, CDD…), les plus récents d'abord ;
+ * - projets personnels : projets de type « personnel » (+ les sites de la page, cf. reglages/pro.json).
+ */
+export const experiencesPro = () =>
+  projets
+    .filter((p) => p.type === 'professionnel' || estCategoriePro(p.categorie))
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (a.ordre ?? 999) - (b.ordre ?? 999))
+
+export const projetsPersonnels = () =>
+  projets.filter((p) => p.type === 'personnel' && !estCategoriePro(p.categorie))
+
+/** Ancres des deux sections de la page Pro / Perso. */
+export const ANCRE_EXPERIENCES = '/projets-professionnels#experiences'
+
 export const projetUrl = (p) => `/projets/${p.categorie}/${p.slug}`
-export const categorieUrl = (c) => `/projets/${typeof c === 'string' ? c : c.slug}`
+
+/** URL d'une catégorie ; les catégories professionnelles n'ont plus de page : elles mènent à la section de Pro / Perso. */
+export const categorieUrl = (c) => {
+  const slug = typeof c === 'string' ? c : c.slug
+  return estCategoriePro(slug) ? ANCRE_EXPERIENCES : `/projets/${slug}`
+}
 
 /** Projet précédent / suivant dans la même catégorie (navigation en bas de page). */
 export const voisins = (p) => {
@@ -137,6 +169,7 @@ export const allRoutes = () => [
   '/a-propos',
   '/contact',
   '/experience',
-  ...categories.map((c) => categorieUrl(c)),
+  // Les catégories professionnelles n'ont pas de page (redirigées vers Pro / Perso, cf. netlify.toml)
+  ...categories.filter((c) => c.rubrique !== 'professionnel').map((c) => categorieUrl(c)),
   ...projets.map((p) => projetUrl(p)),
 ]
